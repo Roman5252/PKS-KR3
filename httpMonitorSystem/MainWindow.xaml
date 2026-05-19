@@ -1,0 +1,95 @@
+<Window x:Class="HttpMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мониторинг HTTP запросов" Height="750" Width="1200">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="HTTP СЕРВЕР" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Порт:" Margin="5" VerticalAlignment="Center"/>
+                <TextBox x:Name="PortTextBox" Text="8080" Width="60" Margin="5"/>
+                <Button x:Name="StartServerButton" Content="Запустить" Click="StartServerButton_Click" Margin="5" Padding="10,5"/>
+                <Button x:Name="StopServerButton" Content="Остановить" Click="StopServerButton_Click" IsEnabled="False" Margin="5" Padding="10,5"/>
+            </StackPanel>
+
+            <Border Grid.Row="2" Background="#EEEEEE" Padding="10" Margin="0,5">
+                <StackPanel>
+                    <TextBlock Text="Статистика" FontWeight="Bold"/>
+                    <TextBlock x:Name="GetCountText" Text="GET: 0" Margin="0,5"/>
+                    <TextBlock x:Name="PostCountText" Text="POST: 0" Margin="0,5"/>
+                    <TextBlock x:Name="AvgTimeText" Text="Ср. время: 0 мс" Margin="0,5"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10">
+                <TextBlock Text="Фильтр:" VerticalAlignment="Center" Margin="5"/>
+                <ComboBox x:Name="LogFilterComboBox" Width="80" SelectionChanged="LogFilterComboBox_SelectionChanged">
+                    <ComboBoxItem>Все</ComboBoxItem>
+                    <ComboBoxItem>GET</ComboBoxItem>
+                    <ComboBoxItem>POST</ComboBoxItem>
+                </ComboBox>
+                <Button x:Name="SaveLogsButton" Content="Сохранить логи" Click="SaveLogsButton_Click" Margin="20,0,0,0" Padding="10,5"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="4" Text="Логи" FontWeight="Bold" Margin="0,5"/>
+            <ListBox x:Name="LogListBox" Grid.Row="5" Height="150" Margin="0,0,0,5"/>
+            
+            <TextBlock Grid.Row="6" Text="График нагрузки (запросов в минуту)" FontWeight="Bold" Margin="0,10,0,5"/>
+            <ListBox x:Name="ChartListBox" Grid.Row="7" Height="100" Margin="0,0,0,5"/>
+        </Grid>
+
+        <Grid Grid.Column="1" Margin="10,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="HTTP КЛИЕНТ" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="URL:" VerticalAlignment="Center" Width="40"/>
+                <TextBox x:Name="ClientUrlTextBox" Text="http://localhost:8080" Width="250" Margin="5"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Метод:" VerticalAlignment="Center" Width="40"/>
+                <ComboBox x:Name="MethodComboBox" Width="80" SelectedIndex="0">
+                    <ComboBoxItem>GET</ComboBoxItem>
+                    <ComboBoxItem>POST</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                <TextBlock Text="Тело запроса (JSON):"/>
+                <TextBox x:Name="RequestBodyTextBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5"/>
+            </StackPanel>
+
+            <Button x:Name="SendRequestButton" Content="Отправить запрос" Click="SendRequestButton_Click" Grid.Row="4" Margin="0,0,0,10" Padding="10,5"/>
+
+            <TextBlock Grid.Row="5" Text="Ответ сервера" FontWeight="Bold" Margin="0,5"/>
+            <TextBox x:Name="ResponseTextBox" Grid.Row="6" TextWrapping="Wrap" IsReadOnly="True" Background="#F5F5F5"/>
+        </Grid>
+    </Grid>
+</Window>
